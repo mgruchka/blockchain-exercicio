@@ -45,7 +45,7 @@ typedef struct {
     int saldo[3], proxima_ordem[2]; 
 } Estado;
 
-// Paula começa com 10 moedacoins, Beatriz com 5, e o contrato com 0.
+// Paula começa com 10 balinhacoins, Beatriz com 5, e o contrato com 0.
 const Estado inicial = {{10, 5, 0}, {1, 1}};
 Estado atual; // Será atualizado a cada bloco confirmado. 
 
@@ -283,7 +283,7 @@ void abrir_video(void) {
 }
 
 void contrato_video(void) {
-    // O contrato custa 1 moedacoin.
+    // O contrato custa 1 balinhacoin.
     // A regra de preço é verificada em aplicar().
     if (!atual.saldo[PAULA]) {
         puts("Saldo insuficiente.");
@@ -316,7 +316,7 @@ void consultar(void) {
         printf("  Raiz recalculada: "); mostrar_hash(raiz_conferida);
         for (int j = 0; j < b->qtd; j++) {
             Transacao t = b->tx[j];
-            printf("  %s -> %s | %u moedacoin | ordem %u\n",
+            printf("  %s -> %s | %u balinhacoin | ordem %u\n",
                    nome[t.de], nome[t.para], (unsigned)t.valor, (unsigned)t.ordem);
         }
         memcpy(anterior, b->hash, 32);
@@ -343,7 +343,7 @@ int main(void) {
     char linha[32];
     while (1) {
         puts("\n1 Consultar cadeia e saldos\n2 Minerar bloco vazio\n"
-             "3 Pagar 1 moedacoin ao contrato e abrir vídeo\n0 Sair");
+             "3 Pagar 1 balinhacoin ao contrato e abrir vídeo\n0 Sair");
         if (!fgets(linha, sizeof linha, stdin)) break;
         linha[strcspn(linha, "\n")] = 0;
         if (!strcmp(linha, "0")) break;
