@@ -21,6 +21,9 @@ sudo apt update
 sudo apt install libssl-dev openssl xdg-utils
 openssl version
 ```
+Compile com:
+
+``gcc balinhacoin.c -o balinhacoin -lcrypto``
 
 A opção 3 abre o vídeo no navegador padrão; para demonstrá-la, execute o
 programa numa sessão gráfica. Não é necessário atualizar todos os
